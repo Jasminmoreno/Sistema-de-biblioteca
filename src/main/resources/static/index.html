@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Virtual</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>📚 Biblioteca Virtual</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#dashboard" class="nav-link active">Dashboard</a></li>
+                <li><a href="#livros" class="nav-link">Livros</a></li>
+                <li><a href="#usuarios" class="nav-link">Usuários</a></li>
+                <li><a href="#emprestimos" class="nav-link">Empréstimos</a></li>
+                <li><a href="#reservas" class="nav-link">Reservas</a></li>
+                <li><a href="#relatorios" class="nav-link">Relatórios</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Dashboard -->
+        <section id="dashboard" class="section active">
+            <h2>Dashboard</h2>
+            <div class="stats-grid" id="statsGrid">
+                <!-- Estatísticas serão carregadas via JavaScript -->
+            </div>
+            <div class="dashboard-content">
+                <div class="card">
+                    <h3>Empréstimos Ativos</h3>
+                    <div id="emprestimosAtivosList"></div>
+                </div>
+                <div class="card">
+                    <h3>Livros Populares</h3>
+                    <div id="livrosPopularesList"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Livros -->
+        <section id="livros" class="section">
+            <div class="section-header">
+                <h2>Gerenciar Livros</h2>
+                <button class="btn btn-primary" onclick="abrirModalLivro()">Novo Livro</button>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="searchLivros" placeholder="Buscar livros..." onkeyup="buscarLivros()">
+            </div>
+            <div class="table-container">
+                <table id="tabelaLivros">
+                    <thead>
+                        <tr>
+                            <th>Título</th>
+                            <th>Autor</th>
+                            <th>Categoria</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="livrosTableBody">
+                        <!-- Livros serão carregados via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Usuários -->
+        <section id="usuarios" class="section">
+            <div class="section-header">
+                <h2>Gerenciar Usuários</h2>
+                <button class="btn btn-primary" onclick="abrirModalUsuario()">Novo Usuário</button>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="searchUsuarios" placeholder="Buscar usuários..." onkeyup="buscarUsuarios()">
+            </div>
+            <div class="table-container">
+                <table id="tabelaUsuarios">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Email</th>
+                            <th>Tipo</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usuariosTableBody">
+                        <!-- Usuários serão carregados via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Empréstimos -->
+        <section id="emprestimos" class="section">
+            <div class="section-header">
+                <h2>Gerenciar Empréstimos</h2>
+                <button class="btn btn-primary" onclick="abrirModalEmprestimo()">Novo Empréstimo</button>
+            </div>
+            <div class="filters">
+                <select id="filtroStatusEmprestimo" onchange="filtrarEmprestimos()">
+                    <option value="">Todos</option>
+                    <option value="ATIVO">Ativos</option>
+                    <option value="ATRASADO">Atrasados</option>
+                    <option value="DEVOLVIDO">Devolvidos</option>
+                </select>
+            </div>
+            <div class="table-container">
+                <table id="tabelaEmprestimos">
+                    <thead>
+                        <tr>
+                            <th>Livro</th>
+                            <th>Usuário</th>
+                            <th>Data Empréstimo</th>
+                            <th>Data Devolução</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="emprestimosTableBody">
+                        <!-- Empréstimos serão carregados via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Reservas -->
+        <section id="reservas" class="section">
+            <div class="section-header">
+                <h2>Gerenciar Reservas</h2>
+                <button class="btn btn-primary" onclick="abrirModalReserva()">Nova Reserva</button>
+            </div>
+            <div class="table-container">
+                <table id="tabelaReservas">
+                    <thead>
+                        <tr>
+                            <th>Livro</th>
+                            <th>Usuário</th>
+                            <th>Data Reserva</th>
+                            <th>Data Expiração</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reservasTableBody">
+                        <!-- Reservas serão carregados via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Relatórios -->
+        <section id="relatorios" class="section">
+            <h2>Relatórios e Estatísticas</h2>
+            <div class="reports-grid">
+                <div class="card">
+                    <h3>Estatísticas Gerais</h3>
+                    <div id="estatisticasGerais"></div>
+                </div>
+                <div class="card">
+                    <h3>Livros Mais Emprestados</h3>
+                    <div id="livrosMaisEmprestados"></div>
+                </div>
+                <div class="card">
+                    <h3>Usuários Mais Ativos</h3>
+                    <div id="usuariosMaisAtivos"></div>
+                </div>
+            </div>
+            <button class="btn btn-secondary" onclick="gerarRelatorioCompleto()">Gerar Relatório Completo</button>
+        </section>
+    </main>
+
+    <!-- Modais -->
+    <div id="modalLivro" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="fecharModal('modalLivro')">&times;</span>
+            <h3 id="modalLivroTitulo">Novo Livro</h3>
+            <form id="formLivro">
+                <input type="hidden" id="livroId">
+                <div class="form-group">
+                    <label for="livroTitulo">Título:</label>
+                    <input type="text" id="livroTitulo" required>
+                </div>
+                <div class="form-group">
+                    <label for="livroAutor">Autor:</label>
+                    <input type="text" id="livroAutor" required>
+                </div>
+                <div class="form-group">
+                    <label for="livroIsbn">ISBN:</label>
+                    <input type="text" id="livroIsbn">
+                </div>
+                <div class="form-group">
+                    <label for="livroEditora">Editora:</label>
+                    <input type="text" id="livroEditora">
+                </div>
+                <div class="form-group">
+                    <label for="livroAno">Ano Publicação:</label>
+                    <input type="number" id="livroAno">
+                </div>
+                <div class="form-group">
+                    <label for="livroCategoria">Categoria:</label>
+                    <input type="text" id="livroCategoria">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="fecharModal('modalLivro')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Usuário -->
+    <div id="modalUsuario" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="fecharModal('modalUsuario')">&times;</span>
+            <h3 id="modalUsuarioTitulo">Novo Usuário</h3>
+            <form id="formUsuario">
+                <input type="hidden" id="usuarioId">
+                <div class="form-group">
+                    <label for="usuarioNome">Nome:</label>
+                    <input type="text" id="usuarioNome" required>
+                </div>
+                <div class="form-group">
+                    <label for="usuarioEmail">Email:</label>
+                    <input type="email" id="usuarioEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="usuarioTelefone">Telefone:</label>
+                    <input type="text" id="usuarioTelefone">
+                </div>
+                <div class="form-group">
+                    <label for="usuarioEndereco">Endereço:</label>
+                    <textarea id="usuarioEndereco"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="usuarioTipo">Tipo:</label>
+                    <select id="usuarioTipo">
+                        <option value="COMUM">Comum</option>
+                        <option value="PROFESSOR">Professor</option>
+                        <option value="FUNCIONARIO">Funcionário</option>
+                        <option value="ALUNO">Aluno</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="fecharModal('modalUsuario')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Empréstimo -->
+    <div id="modalEmprestimo" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="fecharModal('modalEmprestimo')">&times;</span>
+            <h3>Novo Empréstimo</h3>
+            <form id="formEmprestimo">
+                <div class="form-group">
+                    <label for="emprestimoLivro">Livro:</label>
+                    <select id="emprestimoLivro" required>
+                        <option value="">Selecione um livro</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="emprestimoUsuario">Usuário:</label>
+                    <select id="emprestimoUsuario" required>
+                        <option value="">Selecione um usuário</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="emprestimoDias">Dias de Empréstimo:</label>
+                    <input type="number" id="emprestimoDias" value="15" min="1" max="30">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="fecharModal('modalEmprestimo')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Realizar Empréstimo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Devolução -->
+    <div id="modalDevolucao" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="fecharModal('modalDevolucao')">&times;</span>
+            <h3>Registrar Devolução</h3>
+            <form id="formDevolucao">
+                <input type="hidden" id="devolucaoEmprestimoId">
+                <div class="form-group">
+                    <label for="devolucaoObservacoes">Observações:</label>
+                    <textarea id="devolucaoObservacoes"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="fecharModal('modalDevolucao')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Registrar Devolução</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/livros.js"></script>
+    <script src="js/usuarios.js"></script>
+    <script src="js/emprestimos.js"></script>
+    <script src="js/reservas.js"></script>
+</body>
+</html>
